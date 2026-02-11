@@ -1,0 +1,868 @@
+/* ===== ОБЩИЕ СТИЛИ ===== */
+:root {
+    --primary-color: #029491;
+    --primary-dark: #027a78;
+    --primary-light: #7CE3E1;
+    --secondary-color: #5970FF;
+    --secondary-dark: #3a4dff;
+    --black: #000000;
+    --gray-dark: #333333;
+    --gray: #666666;
+    --gray-light: #999999;
+    --gray-bg: #f5f5f5;
+    --white: #ffffff;
+    --radius: 5px;
+    --shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    line-height: 1.6;
+    background-color: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== СТРАНИЦА АВТОРИЗАЦИИ ===== */
+.auth-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.auth-main {
+    flex: 1;
+    padding: 40px 0 60px;
+    display: flex;
+    align-items: center;
+}
+
+/* ===== ХЕДЕР ===== */
+.header {
+    background-color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 15px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 41px;
+}
+
+.logo-img {
+    width: 131px;
+    height: 101px;
+    
+
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.nav {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+}
+
+/* Центральная группа ссылок */
+.nav-center {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 70px;
+    align-items: center;
+}
+
+/* Правая группа кнопок */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-item--separator {
+    width: 3px;
+    height: 24px;
+    background-color: #7CE3E1;
+    margin: 0 10px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--black);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.nav-link--secondary {
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.nav-link--primary {
+    padding: 0.5rem 1.5rem;
+    background-color: #7CE3E1;
+    color: rgba(0, 0, 0, 0.9);
+    border-radius: var(--radius);
+    border: none;
+}
+
+.nav-link--primary:hover {
+    background-color: var(--primary-dark);
+    color: var(--white);
+}
+
+/* ===== МОБИЛЬНОЕ МЕНЮ ===== */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--black);
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+}
+
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--white);
+    z-index: 1000;
+    padding: 20px;
+}
+
+.mobile-menu.active {
+    display: block;
+}
+
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.mobile-menu-close {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: var(--black);
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mobile-menu-list li {
+    margin-bottom: 15px;
+}
+
+.mobile-menu-link {
+    display: block;
+    padding: 12px 0;
+    text-decoration: none;
+    color: var(--black);
+    font-size: 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.mobile-menu-link:hover {
+    color: var(--primary-color);
+}
+
+.mobile-menu-link--secondary {
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.mobile-menu-link--primary {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+/* ===== МАКЕТ АВТОРИЗАЦИИ ===== */
+.auth-layout {
+    display: flex;
+    gap: 60px;
+    align-items: stretch;
+    width: 100%;
+}
+
+/* Левая колонка */
+.auth-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-left-content {
+    width: 100%;
+    max-width: 817px;
+}
+
+.auth-title {
+    font-family: 'Farry', sans-serif;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--black);
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.auth-image {
+    margin-top: 40px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-img {
+    width: 320px;
+    height: 350px;
+    object-fit: contain;
+}
+
+/* Правая колонка */
+.auth-right {
+    flex: 0 0 429px;
+    position: relative;
+    padding-top: 50px;
+}
+
+/* Иконка замка */
+.form-lock-icon {
+    position: absolute;
+    top: 0;
+    left: -25px;
+    width: 75px;
+    height: 92px;
+    z-index: 10;
+}
+
+.lock-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ===== ТАБЫ ПЕРЕКЛЮЧЕНИЯ ===== */
+.auth-tabs {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #eee;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 15px 20px;
+    background: none;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition);
+    color: #C7C7C7;
+    outline: none;
+}
+
+.auth-tab:hover {
+    color: var(--primary-color);
+}
+
+.auth-tab.active {
+    color: #029491;
+    font-weight: 400;
+}
+
+.auth-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+/* ===== ФОРМЫ ===== */
+.auth-forms-container {
+    position: relative;
+}
+
+.auth-form-container {
+    position: relative;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    width: 429px;
+    height: 523px;
+    overflow: hidden;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 40px;
+}
+
+/* Форма регистрации - увеличенная высота */
+.auth-form-container.register-form {
+    height: 650px;
+}
+
+/* Ошибки */
+.auth-error {
+    background-color: #fee;
+    border: 1px solid #fcc;
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 20px;
+    color: #d00;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-error i {
+    font-size: 16px;
+}
+
+/* Группы формы */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: 400;
+    color: #949494;
+    font-family: 'Inter', sans-serif;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #C7C7C7;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    transition: var(--transition);
+    height: 43px;
+    background: var(--white);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(2, 148, 145, 0.1);
+}
+
+.form-input.error {
+    border-color: #ff4444;
+    background-color: #fffafa;
+}
+
+.field-error {
+    display: block;
+    color: #ff4444;
+    font-size: 12px;
+    margin-top: 4px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Чекбоксы */
+.form-options {
+    margin-bottom: 25px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.4;
+    font-family: 'Inter', sans-serif;
+}
+
+.checkbox-input {
+    display: none;
+}
+
+.checkbox-custom {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #C7C7C7;
+    border-radius: 3px;
+    margin-right: 8px;
+    margin-top: 2px;
+    position: relative;
+    transition: var(--transition);
+    background: var(--white);
+}
+
+.checkbox-input:checked + .checkbox-custom {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.checkbox-input:checked + .checkbox-custom::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.checkbox-text {
+    flex: 1;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.terms-link {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.terms-link:hover {
+    text-decoration: underline;
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 16px;
+    text-align: center;
+    display: block;
+    width: 100%;
+}
+
+.btn-auth {
+    background: var(--secondary-color);
+    color: var(--white);
+    font-size: 22px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-auth:hover:not(:disabled) {
+    background: var(--secondary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(89, 112, 255, 0.2);
+}
+
+.btn-auth:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-register {
+    margin-top: 20px;
+}
+
+/* Ссылки формы */
+.form-links {
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.form-link {
+    color: var(--secondary-color);
+    font-size: 14px;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.form-link:hover {
+    text-decoration: underline;
+}
+
+/* ===== СОЦИАЛЬНАЯ АВТОРИЗАЦИЯ ===== */
+.social-auth {
+    margin-top: auto;
+    padding-top: 2px;
+}
+
+.social-title {
+    text-align: left;
+    font-size: 16px;
+    color: var(--gray);
+    margin-bottom: 15px;
+    font-family: 'Inter', sans-serif;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+.social-btn {
+    width: 96px;
+    height: 31px;
+    border: 1px solid #C7C7C7;
+    border-radius: var(--radius);
+    background: var(--white);
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary-color);
+}
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+/* Тестовые данные */
+.test-credentials {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.test-btn {
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.test-btn:hover {
+    color: var(--secondary-dark);
+}
+
+.test-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+/* ===== ФУТЕР ===== */
+.footer {
+    background: #029491;
+    color: white;
+    height: 137px;
+    padding: 25px 0;
+    position: relative;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.footer-logo-img {
+    height: 130px;
+    width: auto;
+    object-fit: contain;
+}
+
+.footer-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    text-align: right;
+    align-items: flex-end;
+    line-height: 0.3px;
+    margin-top: 3px;
+    margin-bottom: 20px;
+}
+
+.footer-contacts p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    justify-content: flex-end;
+}
+
+.footer-contacts p i {
+    order: 1;
+    font-size: 14px;
+}
+
+.footer-bottom {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: right;
+    padding: 0 50px;
+}
+
+.copyright {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: 'Inter', sans-serif;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1200px) {
+    .auth-layout {
+        gap: 40px;
+    }
+    
+    .auth-title {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 992px) {
+    .auth-layout {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+    
+    .auth-left,
+    .auth-right {
+        width: 100%;
+        max-width: 500px;
+    }
+    
+    .auth-left {
+        margin-left: 0;
+        text-align: center;
+    }
+    
+    .auth-title {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .form-lock-icon {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .nav-center {
+        display: none;
+    }
+    
+    .nav-right {
+        display: none;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .header {
+        padding: 10px 0;
+    }
+    
+    .auth-main {
+        padding: 20px 0 40px;
+    }
+    
+    .auth-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+    
+    .auth-form-container {
+        width: 100%;
+        max-width: 429px;
+    }
+    
+    .auth-form {
+        padding: 30px 20px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .footer-contacts {
+        align-items: center;
+        text-align: center;
+    }
+    
+    .footer-bottom {
+        position: static;
+        text-align: center;
+        padding: 20px 0 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-tab {
+        padding: 12px 10px;
+        font-size: 14px;
+    }
+    
+    .btn-auth {
+        font-size: 18px;
+        padding: 14px;
+    }
+    
+    .social-buttons {
+        justify-content: center;
+    }
+    
+    .social-btn {
+        width: 80px;
+    }
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-form-container {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ===== УТИЛИТЫ ===== */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.mt-30 {
+    margin-top: 30px;
+}
+
+.mb-30 {
+    margin-bottom: 30px;
+}
+
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}

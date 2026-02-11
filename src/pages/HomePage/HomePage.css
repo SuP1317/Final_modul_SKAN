@@ -1,0 +1,789 @@
+.home-page {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    background-color: #fff;
+    overflow-x: hidden;
+}
+
+/* Контейнер */
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    text-decoration: none;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: #029491;
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-large {
+    padding: 16px 32px;
+    font-size: 22px;
+    font-weight: 500;
+    height: 59px;
+    width: 335px;
+    border-radius: 0;
+}
+
+/* Герой секция */
+.hero {
+    padding: 5rem 0;
+    background: #fff 100%;
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+    align-items: center;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 130px;
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+}
+
+.hero-content {
+    width: 743px;
+    flex: 0 0 auto;
+    z-index: 1;
+    position: relative;
+    background: rgba(255, 255, 255, 0.9);
+    margin-top: -50px;
+    margin-right: -150px;
+    box-sizing: border-box;
+}
+
+.hero-title {
+    font-family: 'Farry', sans-serif;
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: black;
+    margin-bottom: 1rem;
+}
+
+.hero-description {
+    font-size: 20px;
+    color: var(--black-400);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+    margin-right: 157px;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Секции */
+.section-title {
+    font-family: 'Farry', sans-serif;
+    font-size: 45px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: black;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+/* Карусель преимуществ */
+.features {
+    padding: 80px 0;
+    background-color: var(--white-50);
+}
+
+.features-slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+.slider-viewport {
+    width: 100%;
+    overflow: hidden;
+}
+
+.features-grid {
+    display: flex;
+    transition: transform 0.3s ease-in-out;
+    will-change: transform;
+    gap: 30px;
+    padding: 10px 0;
+}
+
+.feature-card {
+    flex: 0 0 calc(33.333% - 13.333px);
+    min-width: 0;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    height: 225px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.feature-icon {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    margin-bottom: 0;
+    height: 60px;
+    width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.feature-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--black-400);
+    line-height: 1.6;
+    margin: 0;
+    margin-top: 80px;
+    padding-left: 0;
+}
+
+/* Стрелки карусели */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    height: auto;
+    background: transparent !important;
+    border: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    padding: 0;
+    box-shadow: none !important;
+}
+
+.slider-arrow.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.slider-arrow-prev {
+    left: -40px;
+}
+
+.slider-arrow-next {
+    right: -40px;
+}
+
+.arrow-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+    filter: brightness(0) saturate(100%);
+}
+
+.slider-arrow:hover:not(.disabled) .arrow-icon {
+    transform: scale(1.2);
+    filter: brightness(0) saturate(100%) opacity(0.8);
+}
+
+/* Слайд-точки */
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+    background: #029491;
+    transform: scale(1.2);
+}
+
+.slider-dot:hover:not(.active) {
+    background: #aaa;
+}
+
+/* Секция с изображением */
+.hero-image-section {
+    padding: 40px 0;
+}
+
+.hero-image-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+/* Тарифы */
+.tariffs {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+.tariffs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.tariff-card {
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 540px;
+    width: 415px;
+    position: relative;
+    transition: all 0.3s ease;
+    margin-top: 70px;
+}
+
+.tariff-card:hover {
+    border-color: #029491;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(2, 148, 145, 0.1);
+}
+
+.tariff-card.current-tariff {
+    border-width: 3px;
+    position: relative;
+    overflow: visible;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    transform: scale(1.02);
+}
+
+.tariff-header {
+    height: 130px;
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+}
+
+.tariff-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.tariff-info {
+    color: inherit;
+}
+
+.tariff-name {
+    font-size: 30px;
+    font-weight: 500;
+    margin: 0 0 5px 0;
+    line-height: 1.2;
+}
+
+.tariff-subtitle {
+    font-size: 18px;
+    margin: 0;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+.tariff-icon {
+    width: 83px;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tariff-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tariff-badge {
+    position: absolute;
+    top: 140px;
+    right: 20px;
+    background: #3BA5E0;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 2;
+}
+
+.tariff-pricing {
+    margin: 40px 30px 15px;
+}
+
+.price-container {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.tariff-price {
+    font-size: 30px;
+    font-weight: 500;
+    color: #000;
+}
+
+.tariff-old-price {
+    font-size: 25px;
+    font-weight: 500;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.tariff-installment {
+    font-size: 18px;
+    color: #000000;
+    margin: 0;
+    line-height: 100%;
+    padding: 0 auto;
+    white-space: nowrap;
+    display: block;
+}
+
+.tariff-features {
+    padding: 0 30px;
+    margin: 30px 0 25px 0;
+    flex: 1;
+}
+
+.features-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    margin: 0 0 15px 0;
+    padding-bottom: 8px;
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin: 3px 0 15px 0;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1px;
+    margin-top: 5px;
+    font-size: 16px;
+    color: #000;
+    line-height: 0.3;
+}
+
+.check-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    object-fit: contain;
+    margin-top: 2px;
+}
+
+.btn-tariff {
+    width: calc(100% - 60px);
+    height: 59px;
+    margin: 0 30px 30px;
+    padding: 16px;
+    background: #5970FF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+.btn-tariff:hover {
+    background: #027a78;
+    transform: translateY(-2px);
+}
+
+.btn-tariff.current-tariff-btn {
+    background: #D2D2D2;
+    color: #000;
+    cursor: default;
+}
+
+.btn-tariff.current-tariff-btn:hover {
+    background: #D2D2D2;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-tariff:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Подвал */
+.footer {
+    background: #029491;
+    color: white;
+    height: 137px;
+    padding: 30px 0 20px;
+    position: relative;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.footer-logo-img {
+    height: 130px;
+    width: auto;
+    max-width: 200px;
+}
+
+.footer-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-family: 'Inter';
+    text-align: right;
+    align-items: flex-end;
+    line-height: 0.3px;
+    margin-top: 3px;
+    margin-bottom: 20px;
+}
+
+.footer-contacts p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    justify-content: flex-end;
+}
+
+.footer-contacts p i {
+    order: 1;
+}
+
+.footer-bottom {
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    right: 0;
+    text-align: right;
+}
+
+.copyright {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    padding-top: 15px;
+    padding-bottom: 10px;
+    width: 100%;
+    max-width: 1365px;
+    margin: auto;
+    padding-left: 50px;
+    padding-right: 50px;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .hero-container {
+        gap: 80px;
+    }
+    
+    .hero-content {
+        width: 600px;
+        margin-right: -100px;
+    }
+    
+    .hero-title {
+        font-size: 50px;
+    }
+    
+    .tariffs-grid {
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: center;
+    }
+    
+    .tariff-card {
+        width: 100%;
+        max-width: 415px;
+    }
+}
+
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+        gap: 50px;
+        text-align: center;
+    }
+    
+    .hero-content {
+        width: 100%;
+        margin: 0;
+        padding: 0 20px;
+    }
+    
+    .hero-description {
+        margin-right: 0;
+    }
+    
+    .features-grid {
+        gap: 20px;
+    }
+    
+    .feature-card {
+        flex: 0 0 calc(50% - 10px);
+        width: 100%;
+        max-width: 350px;
+    }
+    
+    .slider-arrow-prev {
+        left: 10px;
+    }
+    
+    .slider-arrow-next {
+        right: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 40px;
+    }
+    
+    .hero-description {
+        font-size: 18px;
+    }
+    
+    .btn-large {
+        width: 100%;
+        max-width: 335px;
+    }
+    
+    .section-title {
+        font-size: 36px;
+    }
+    
+    .tariffs-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tariff-card {
+        margin-top: 30px;
+    }
+    
+    .features-grid {
+        flex-direction: column;
+    }
+    
+    .feature-card {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .slider-arrow {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 32px;
+    }
+    
+    .hero-description {
+        font-size: 16px;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .tariff-card {
+        height: auto;
+        min-height: 540px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .footer-contacts {
+        align-items: center;
+        text-align: center;
+    }
+}
+
+
+/* ===== ХЕДЕР ДЛЯ НЕАВТОРИЗОВАННОГО ===== */
+.unauth-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    
+}
+
+.register-link {
+    color: var(--gray-dark);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: color 0.3s;
+    text-align: center;
+}
+
+.register-link:hover {
+    color: var(--primary-color);
+}
+
+.separator {
+    color: var(--primary-color);
+    font-size: 14px;
+}
+
+.login-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* ===== ХЕДЕР ДЛЯ АВТОРИЗОВАННОГО ===== */
+.auth-header {
+    display: flex;
+    justify-items: center;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Мобильные стили */
+@media (max-width: 768px) {
+    .unauth-header,
+    .auth-header {
+        display: none;
+    }
+    
+    .mobile-auth {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .mobile-login-btn,
+    .mobile-register-btn {
+        width: 100%;
+        padding: 12px;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    
+    .mobile-login-btn {
+        background: var(--primary-color);
+        color: white;
+        border: none;
+    }
+    
+    .mobile-login-btn:hover {
+        background: var(--primary-dark);
+    }
+    
+    .mobile-register-btn {
+        background: white;
+        color: var(--primary-color);
+        border: 1px solid var(--primary-color);
+    }
+    
+    .mobile-register-btn:hover {
+        background: var(--primary-light);
+        color: white;
+    }
+}
